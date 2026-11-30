@@ -44,3 +44,12 @@ Still open:
 Later, when more servers are on hand:
 
 5. Tune `MAX_PARALLEL` and `TSR_TIMEOUT_MIN`. Five 16G servers on firmware 7.20.60.50 each gave a 1.8 MB zip in about 12 to 13 minutes, four in parallel with no slowdown. Check how many servers fit in the evidence space (about 90 GB, an estimate).
+
+Ideas, not planned (to discuss later):
+
+15. One-shot Collect button that starts a collection for every server in the table.
+16. Firmware upload, and later firmware upgrade. This changes the fixed decision "the app never changes iDRAC configuration". Decide that first.
+17. A button to open the KVM console, if Redfish allows it. Not verified.
+18. Server status and more fields in the row header.
+19. Progress bar with a percentage label on the collection status. Not verified whether the iDRAC task reports a percentage.
+20. A link from each row to the iDRAC web interface.

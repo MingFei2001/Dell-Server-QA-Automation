@@ -7,12 +7,12 @@
 Everything below is done from the dashboard in a browser.
 
 1. Power on the server and wait for the iDRAC to come up.
-2. Type the iDRAC IP address and press Add or Enter. The app adds it only if it answers ping and the Redfish login works. A message under the form says what happened: added, invalid address, already in the list, no ping, or login rejected. The row shows the serial number, the model, and the iDRAC version with its firmware, for example `iDRAC9 7.10.30.00`.
+2. Type the iDRAC IP address and press Add or Enter. The app adds it only if it answers ping and the Redfish login works. A message under the form says what happened: added, invalid address, already in the list, no ping, or login rejected. The row shows the serial number. Click the row to see the model and the iDRAC version with its firmware, for example `iDRAC9 7.10.30.00`.
 3. Before the work on the server, click Collect under Pre.
 4. Power down, do the work (for example install a part), power on.
 5. Click Collect under Post.
 6. Use Collect under General at any other time.
-7. Download files from the `TSR .zip` and `LC .xml` links under each stage. Hover a link to see the full file name. A stage shows the files of its latest run.
+7. Click the row to open its details, then download files from the `TSR .zip` and `LC .xml` links under each stage. Hover a link to see the full file name. A stage shows the files of its latest run.
 8. Remove deletes the row from the list after a confirmation. It is blocked while a job runs. Collected files stay on disk.
 
 Documentation and files:
@@ -34,7 +34,25 @@ Own login for one server:
 - Remove forgets the login.
 - A server that uses the default login is unaffected.
 
-The page updates by itself. A row is redrawn only when its content changes. The buttons of a server are disabled while a job runs on it.
+The page updates by itself. A row is redrawn only when its content changes.
+
+Rows:
+
+- Each server is one row: light, IP, serial number, the three Collect buttons and Remove. A short status sits under each button.
+- Click a row to open its details: serial number, model, iDRAC / firmware, login, the full status of each stage with the time, and the `TSR .zip` and `LC .xml` links. Click again to close it.
+- `Expand all` and `Collapse all` above the table open and close every row. Open rows are remembered in the browser, so a refresh does not close them.
+- The line above the table counts the servers, for example `5 servers: 2 reachable, 3 not reachable`. Green is reachable. Red and amber are not reachable.
+
+Collect lock:
+
+- Collect is greyed out while the light is red or amber. Hover the button to see why.
+- The app pings again when Collect is clicked. If the server does not answer, no job starts and a message says so.
+- While a job runs on a server, its buttons are greyed out and the running one reads `Collecting...`.
+
+Night mode:
+
+- The switch at the top right turns night mode on and off, on the dashboard and on the documentation pages.
+- The first visit follows the system setting. After that the browser remembers the choice.
 
 Status light:
 
@@ -44,7 +62,20 @@ Status light:
 | Amber | Ping OK, port 443 closed. The iDRAC web service is still starting. |
 | Red | No ping |
 
-Status text per server and stage (Pre, Post, General): `Queued`, `Running TSR`, `Running Lifecycle log` with the elapsed time, `Done` or `Failed: <short reason>` with the finish time. The full error is in the app log. A job that was running when the app restarted shows `Failed: interrupted by app restart`.
+Status text per server and stage (Pre, Post, General): `Queued`, `Running TSR`, `Running Lifecycle log`, `Done`, or a failure. The details show the elapsed time or the finish time. A failure shows a short label under the button and a plain sentence in the details. The grey line at the bottom of the details holds the technical text. The full error is also in the app log.
+
+| Under the button | Meaning | What to do |
+|---|---|---|
+| `Failed: no connection` | Cannot reach the server | Check power, cable and IP |
+| `Failed: wrong login` | Wrong user or password | Type the right login in the Add box |
+| `Failed: firmware too old` | The iDRAC firmware cannot collect automatically | Collect by hand ([Open item 10](status.md#open-items)) |
+| `Failed: timed out` | The job took too long | Try again |
+| `Failed: iDRAC error` | The iDRAC reported an error while collecting | Try again |
+| `Failed: iDRAC refused` | The iDRAC refused to start the collection | Try again |
+| `Stopped: restarted` | The app was restarted while the job ran | Run it again |
+| `Failed: unexpected error` | Anything else | Read the technical detail |
+
+The stored text is not changed. The app translates it when it shows it, so old failed rows read the same way.
 
 Running a collection again makes new timestamped files. Earlier files are never overwritten.
 
