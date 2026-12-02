@@ -31,12 +31,7 @@ This section lists what the software is made of and why it is built this way.
 
 ### Stack and versions
 
-- Linux VM (Ubuntu Server 26.04) running Docker and Docker Compose.
-- Python 3.14 with FastHTML. The pages are written in Python, with no hand-written HTML. The look is plain CSS kept in `main.py`. htmx is bundled for live updates.
-- SQLite for the device list, job status and file records.
-- `requests` for the Redfish calls.
-- copyparty (`copyparty/min`) for retrieving the collected files.
-- `markdown` for the `/docs` pages, which show this documentation.
+![Architecture](img/architecture.svg)
 
 | Item | Version | Note |
 |---|---|---|
@@ -44,11 +39,12 @@ This section lists what the software is made of and why it is built this way.
 | Ubuntu Server | 26.04 LTS | VM, minimum 4 GB RAM, 4 cores, 128 GB. Standard support through April 2031. |
 | Docker Engine and Compose | From Docker's apt repository | Install per [Quick start](getting-started.md#quick-start) |
 | Python image | `python:3.14.10-slim-trixie` | Pinned. Digest `sha256:9aaa474097d094040649f2162a627c0049b408f52138d980916788d80f04802f`. |
-| python-fasthtml | 0.14.25 | Pinned |
-| requests | 2.34.2 | Pinned |
+| python-fasthtml | 0.14.25 | Pinned. The pages are written in Python, with no hand-written HTML. The look is plain CSS kept in `main.py`. |
+| requests | 2.34.2 | Pinned. Used for the Redfish calls. |
 | markdown | 3.11.3 | Pinned. Renders the documentation on the `/docs` pages. |
 | copyparty | `copyparty/min:1.20.27` | Pinned. File browser on port 3923. Smallest image: no thumbnails, no indexing. MIT license. |
 | htmx | 2.0.7 | Bundled in `static/`. From npm package `htmx.org@2.0.7`. Zero-Clause BSD license. |
+| SQLite | Python standard library | Device list, job status and file records (`data/state.db`). |
 | Port | 5001 | FastHTML default |
 
 ### Hosting
@@ -75,6 +71,8 @@ The software runs in an Ubuntu 26.04 VM on a hypervisor (Proxmox) in the lab. Do
 - These docs are the recipe. With them, and `setup.sh`, a new person can recreate the setup on a fresh VM, and adapt it to another vendor ([Adapting to another vendor](development.md#adapting-to-another-vendor)).
 
 ## How it works
+
+![How a collection works](img/collection-flow.svg)
 
 One Python process serves the dashboard and runs the collections.
 

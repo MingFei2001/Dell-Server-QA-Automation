@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 310" width="980" height="310" font-family="Segoe UI, Arial, sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">How a collection works</title>
+  <desc id="d">Seven steps: add the server, press Collect, accept the EULA if needed, start the TSR job, wait for the job, download the TSR and the Lifecycle log, then save and verify the files.</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#4a5568"/></marker>
+  </defs>
+  <rect x="0.5" y="0.5" width="979" height="309" rx="10" fill="#ffffff" stroke="#cbd5e0"/>
+  <g fill="#eaf4ec" stroke="#2f855a" stroke-width="1.5">
+    <rect x="30" y="40" width="200" height="80" rx="8"/><rect x="270" y="40" width="200" height="80" rx="8"/>
+    <rect x="510" y="40" width="200" height="80" rx="8"/><rect x="750" y="40" width="200" height="80" rx="8"/>
+    <rect x="30" y="190" width="200" height="80" rx="8"/><rect x="270" y="190" width="200" height="80" rx="8"/>
+  </g>
+  <rect x="510" y="190" width="200" height="80" rx="8" fill="#1f7a3a" stroke="#1f7a3a"/>
+  <g fill="none" stroke="#4a5568" stroke-width="2" marker-end="url(#a)">
+    <path d="M230 80H270"/><path d="M470 80H510"/><path d="M710 80H750"/>
+    <path d="M850 120V155H130V190"/>
+    <path d="M230 230H270"/><path d="M470 230H510"/>
+  </g>
+  <g font-size="15" font-weight="700" fill="#22543d">
+    <text x="130" y="66" text-anchor="middle">1. Add server</text><text x="370" y="66" text-anchor="middle">2. Collect</text>
+    <text x="610" y="66" text-anchor="middle">3. EULA</text><text x="850" y="66" text-anchor="middle">4. Start TSR job</text>
+    <text x="130" y="216" text-anchor="middle">5. Wait for the job</text><text x="370" y="216" text-anchor="middle">6. Download</text>
+  </g>
+  <text x="610" y="216" font-size="15" font-weight="700" fill="#ffffff" text-anchor="middle">7. Save and verify</text>
+  <g font-size="12" fill="#2d3748" text-anchor="middle">
+    <text x="130" y="88">Ping and Redfish login</text><text x="130" y="106">reads serial and model</text>
+    <text x="370" y="88">Pre, Post or General</text><text x="370" y="106">light must be green</text>
+    <text x="610" y="88">Accept the SupportAssist</text><text x="610" y="106">EULA once, if needed</text>
+    <text x="850" y="88">SupportAssistCollection</text><text x="850" y="106">returns a job address</text>
+    <text x="130" y="238">Poll until the zip is ready</text><text x="130" y="256">(up to 30 minutes)</text>
+    <text x="370" y="238">TSR zip, then the</text><text x="370" y="256">Lifecycle log (XML)</text>
+  </g>
+  <g font-size="12" fill="#ffffff" text-anchor="middle">
+    <text x="610" y="238">Files under the serial,</text><text x="610" y="256">SHA-256 next to each</text>
+  </g>
+  <text x="740" y="236" font-size="13" fill="#4a5568">Status: Done</text>
+</svg>

@@ -9,11 +9,12 @@
 | `README.md` | Introduction and links to the docs |
 | `CHANGELOG.md` | Change log |
 | `docs/*.md` | The documentation pages |
+| `docs/img/` | The diagrams (SVG) shown on the documentation pages. Copied into the image. |
 | `docs/slides/` | The demo deck, the reference deck and the dashboard screenshot used in them |
 | `docs/design/` | Local design notes. Not in git. |
 | `main.py` | The whole app: dashboard, collection worker and the documentation pages |
 | `static/htmx.min.js` | Bundled htmx, so the page works without internet |
-| `Dockerfile` | Image: Python 3.14 slim, plus ping. Copies `main.py`, the Markdown docs and `static/` into the image. |
+| `Dockerfile` | Image: Python 3.14 slim, plus ping. Copies `main.py`, the Markdown docs, the diagrams and `static/` into the image. |
 | `compose.yaml` | Two services: the app (port 5001, `./data` at `/data`) and `files`, the copyparty file browser (port 3923, `./data` at `/w`, read-only) |
 | `files.conf` | copyparty settings: read-only for everyone, `state.db` and `.sesskey` unmapped |
 | `requirements.txt` | Pinned Python packages |

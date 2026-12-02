@@ -337,6 +337,7 @@ td a{display:inline-block;font-size:.8rem;color:var(--accent);text-decoration:no
 .docs code{background:var(--code);padding:0 .2rem}
 .docs pre code{padding:0}
 .docs a{color:var(--accent)}
+.docs img{display:block;max-width:100%;height:auto;margin:.8rem 0}
 """
 # Runs in the head, before the page is drawn: saved choice, else the system setting.
 THEME_INIT = """

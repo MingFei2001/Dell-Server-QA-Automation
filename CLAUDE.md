@@ -45,7 +45,7 @@ Owner: Mingfei, L3 Configuration Technician I, WWT AIC Singapore.
 ## Current status
 
 - Stages 1 to 3 are done. The owner tested a real 16G server (firmware 7.10.30.00) from the dashboard on 2026-11-25 and calls the project a success. No further testing is planned.
-- Released as `v0.22.0-alpha` on GitHub (public, MIT).
+- Released as `v0.24.0-alpha` on GitHub (public, MIT).
 - Plan and open items: `docs/roadmap.md`. No physical server is available for testing now.
 
 ## Known issues
