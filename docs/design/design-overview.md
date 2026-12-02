@@ -35,6 +35,4 @@ The design is not tied to one project. Any team that stages Dell servers and nee
 
 ## Possible next steps
 
-- A legacy collection method for older firmware.
-- A NAS for backup, and the nightly copy that goes with it.
-- Tuning of the parallel limit and the TSR timeout once more servers are on hand.
+See the [Roadmap](../roadmap.md).

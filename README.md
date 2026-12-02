@@ -42,7 +42,8 @@ To install by hand, see [Getting started](docs/getting-started.md). The target s
 | [Architecture](docs/architecture.md) | Scope, software stack, hosting, design reasons, how it works |
 | [Redfish calls](docs/redfish-reference.md) | The API calls, with firmware compatibility |
 | [Development](docs/development.md) | Project layout, code map, adapting to another vendor, testing |
-| [Status](docs/status.md) | Current stage, verification record, open items |
+| [Status](docs/status.md) | Current stage and verification record |
+| [Roadmap](docs/roadmap.md) | The plan, open items and ideas |
 | [Decisions](docs/decisions.md) | Decision log with reasons |
 | [Changelog](CHANGELOG.md) | Version history |
 
@@ -69,7 +70,7 @@ See [Development](docs/development.md) for every file.
 
 ## Status
 
-Working. The TSR and the Lifecycle log were collected from real 16G servers on iDRAC firmware 7.10.30.00 and 7.20.60.50, including from the dashboard by a person. 14G firmware 3.21.26.22 is not supported yet. See [Status](docs/status.md) for the open items.
+Working. The TSR and the Lifecycle log were collected from real 16G servers on iDRAC firmware 7.10.30.00 and 7.20.60.50, including from the dashboard by a person. 14G firmware 3.21.26.22 is not supported yet. See [Status](docs/status.md) for the verification record and the [Roadmap](docs/roadmap.md) for the plan and the open items.
 
 ## Owner
 

@@ -25,7 +25,6 @@
 | `data/` | Evidence and database. Not in git. |
 | `dist/` | Demo package zip. A build output, not in git. |
 | `ops/rsync-nightly.sh` | Nightly backup to a NAS. Planned, not built. |
-| `mock/` | Fake iDRAC for testing. Planned, not built. |
 
 ### Code map
 
@@ -49,4 +48,4 @@ Redfish is a standard API, but the log collection actions are vendor specific. N
 
 ## Testing
 
-Test against a real iDRAC on the lab network: add it on the dashboard and press Collect ([Using the dashboard](usage.md#using-the-dashboard)). There is no mock iDRAC. One would need only the calls in [Redfish calls](redfish-reference.md).
+Test against a real iDRAC on the lab network: add it on the dashboard and press Collect ([Using the dashboard](usage.md#using-the-dashboard)).

@@ -16,8 +16,8 @@ Out of scope:
 
 - The physical work on the server.
 - Burn-in: the 24-hour run, uptime logs and the power graph screenshot. These stay manual.
-- Any change to iDRAC, BIOS, firmware, storage or network settings.
-- One exception: the SupportAssist EULA is accepted once per iDRAC if it is not accepted yet. The TSR export needs it.
+- Changes to iDRAC, BIOS, storage or network settings.
+- Exceptions: the SupportAssist EULA is accepted once per iDRAC if it is not accepted yet (the TSR export needs it), and firmware update is planned ([Roadmap](roadmap.md)).
 
 Terms:
 

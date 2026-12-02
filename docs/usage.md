@@ -68,7 +68,7 @@ Status text per server and stage (Pre, Post, General): `Queued`, `Running TSR`, 
 |---|---|---|
 | `Failed: no connection` | Cannot reach the server | Check power, cable and IP |
 | `Failed: wrong login` | Wrong user or password | Type the right login in the Add box |
-| `Failed: firmware too old` | The iDRAC firmware cannot collect automatically | Collect by hand ([Open item 10](status.md#open-items)) |
+| `Failed: firmware too old` | The iDRAC firmware cannot collect automatically | Collect by hand ([Roadmap](roadmap.md#open-for-discussion)) |
 | `Failed: timed out` | The job took too long | Try again |
 | `Failed: iDRAC error` | The iDRAC reported an error while collecting | Try again |
 | `Failed: iDRAC refused` | The iDRAC refused to start the collection | Try again |

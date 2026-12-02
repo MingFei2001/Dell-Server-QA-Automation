@@ -23,4 +23,4 @@
 - Rollback: restore the previous project files and run `docker compose up -d --build`.
 - Evidence stays in `data/` through rebuilds.
 - The 128 GB disk is shared by the OS, Docker and evidence.
-- Backup: a nightly rsync to a NAS is planned, not built. Until a NAS exists, copy `data/` by hand at agreed intervals.
+- Backup: a nightly rsync to a NAS is planned, not built ([Roadmap](roadmap.md#operations)). Until a NAS exists, copy `data/` by hand at agreed intervals.

@@ -11,7 +11,7 @@ Owner: Mingfei, L3 Configuration Technician I, WWT AIC Singapore.
 ## Start here
 
 1. Read `README.md` for the overview and the links to the docs.
-2. Read `docs/status.md` for the current stage and the open items, `docs/decisions.md` for the decisions and `docs/redfish-reference.md` for the Redfish call table.
+2. Read `docs/status.md` for the current stage, `docs/roadmap.md` for the plan and the open items, `docs/decisions.md` for the decisions and `docs/redfish-reference.md` for the Redfish call table.
 3. Read `docs/design/chat-export-2026-11-20.txt` (local only, not in git) for the full design conversation, only if the docs do not answer the question.
 4. Read `docs/design/design-overview.md` (in git) for the design rationale. The original proposal files in `docs/design/` are local only and name the client.
 
@@ -46,8 +46,7 @@ Owner: Mingfei, L3 Configuration Technician I, WWT AIC Singapore.
 
 - Stages 1 to 3 are done. The owner tested a real 16G server (firmware 7.10.30.00) from the dashboard on 2026-11-25 and calls the project a success. No further testing is planned.
 - Released as `v0.22.0-alpha` on GitHub (public, MIT).
-- Open: a legacy method for firmware without `DellLCService` (3.21.26.22), racadm is the candidate; a NAS; a fixed VM address. See `docs/status.md`.
-- Later, with more servers: tune `MAX_PARALLEL` and `TSR_TIMEOUT_MIN`.
+- Plan and open items: `docs/roadmap.md`. No physical server is available for testing now.
 
 ## Known issues
 
@@ -64,7 +63,7 @@ Do not change these without asking. The full list is in `docs/decisions.md`.
 - Image `python:3.14.10-slim-trixie`, python-fasthtml 0.14.25, requests 2.34.2, markdown 3.11.3, copyparty/min 1.20.27 (read-only file browser on port 3923).
 - htmx bundled locally, no CDN; `serve(reload=False)`. Reasons are in `docs/decisions.md`.
 - No web login. Lab network only.
-- The app never changes iDRAC configuration. The only exception is accepting the SupportAssist EULA once.
+- The app does not change iDRAC settings. Exceptions: accepting the SupportAssist EULA once, and firmware update (milestone 3). Changing BIOS and iDRAC settings is open for discussion ([roadmap](docs/roadmap.md)). Until decided, the app does not do it.
 - Burn-in is out of scope.
 - The nightly rsync stays disabled until a NAS exists.
 

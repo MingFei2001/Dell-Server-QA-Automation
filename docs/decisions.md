@@ -29,7 +29,7 @@ Decisions are grouped by topic. The date is when the decision was made. The earl
 | 2026-11-18 | Serial number means the Dell Service Tag (Redfish `SKU`). Folders are named by serial, not hostname. | Same number as the box label |
 | 2026-11-18 | TSR contents `HWData` and `TTYLogs`. The TSR is streamed to disk with a 30 minute timeout (2026-11-20). | The default choice. The TSR can be large and slow. Tune in the pilot. |
 | 2026-11-23 | The EULA counts as accepted when `Interface` in the status response is not null. A TSR job is finished when the poll response `Location` header contains `sacollect.zip`. | Taken from Dell's `SupportAssistCollectionLocalREDFISH.py`. The second rule replaces waiting for `JobState` `Completed`. |
-| 2026-11-23 | Target iDRAC firmware 7.00.00 and above | Local export works on 7.20.60.50 and fails on 3.21.26.22. Older firmware is a later discussion ([Open item 10](status.md#open-items)). |
+| 2026-11-23 | Target iDRAC firmware 7.00.00 and above | Local export works on 7.20.60.50 and fails on 3.21.26.22. Older firmware is a later discussion ([Roadmap](roadmap.md#open-for-discussion)). |
 
 ## Naming and layout
 
@@ -83,4 +83,11 @@ Decisions are grouped by topic. The date is when the decision was made. The earl
 | 2026-11-30 | Collect is locked while the light is red or amber, and the app pings again on click. | A job on a server that does not answer fails at once and only adds a failed status. |
 | 2026-11-30 | Failures are shown in plain language: a short label in the row, a sentence in the details, the technical text as a grey line. The stored status text is not changed. | The users are hardware technicians, not programmers (owner). Translating when shown also fixes old rows. |
 | 2026-11-30 | Night mode is a switch in the header. It follows the system setting on the first visit and the choice is kept in the browser. Collect, Remove and locked buttons are filled green, red and grey with white text in both modes. | Easier on the eyes. One button style for both modes, so nothing is unreadable in day mode (owner). |
-| 2026-11-23 | Test on real iDRACs instead of a mock. Not built for now: bulk add, checkbox batch collect, a warning for post before pre. | Two real machines were available. Decided with the user: a person should check that each server was added and answers ping. The reward does not justify the effort yet. |
+| 2026-11-23 | Test on real iDRACs. Bulk add, checkbox batch collect and a warning for post before pre are in the [Roadmap](roadmap.md). | Two real machines were available. Decided with the user: a person should check that each server was added and answers ping. The reward does not justify the effort yet. |
+| 2026-12-02 | Firmware update will be added. It replaces "never changes iDRAC configuration" for firmware only. | A similar project proved it works in the lab. This one stays smaller. |
+| 2026-12-02 | Changing BIOS and iDRAC settings is open for discussion. Until decided, the app does not do it. | Viability needs a test on a real server. |
+| 2026-12-02 | Servers are added in batch from a `.csv`, `.xlsx` or `.xml` file, together with the batch collect job. | One feature, not two. |
+| 2026-12-02 | The run log per server is one growing file, capped in size. | A history of every job in one place. |
+| 2026-12-02 | Features are tested on real servers only. Features with no server available stay marked untested. | No physical server is available now (owner). |
+| 2026-12-02 | The program is split into a dashboard and vendor modules before a second vendor is added. | Keeps `main.py` manageable as the project grows. |
+| 2026-12-02 | Milestone order: quality of life, batch collection, firmware update, more than one vendor. | Owner's priority. See the [Roadmap](roadmap.md). |

@@ -29,6 +29,40 @@ Firmware compatibility:
 
 The target is firmware 7.00.00 and above. Other versions are not checked ([Status and open items](status.md)).
 
+## Firmware update (planned)
+
+Status: not built, not tested. From Dell's scripts in the official `iDRAC-Redfish-Scripting` repository: `DeviceFirmwareMultipartUploadREDFISH.py` and `DeviceFirmwareSimpleUpdateREDFISH.py`.
+
+Method by firmware:
+
+| Check on `GET /redfish/v1/UpdateService` | Method |
+|---|---|
+| `MultipartHttpPushUri` present | MultipartUpload (preferred, iDRAC9 and iDRAC10) |
+| Only `HttpPushUri` present | Upload to `HttpPushUri`, then `UpdateService.SimpleUpdate` (iDRAC9 and earlier) |
+
+The version where MultipartUpload first appears on iDRAC9 is not confirmed. Firmware 3.17 has no `HttpPushUri` with SimpleUpdate, and 3.21 has (Dell, GitHub issue 39 of the scripts repository).
+
+Steps with MultipartUpload:
+
+1. `GET /redfish/v1/UpdateService/FirmwareInventory?$expand=*($levels=1)` for the installed versions.
+2. `POST /redfish/v1/UpdateService/MultipartUpload` with the parts `UpdateParameters` (JSON) and `UpdateFile`.
+3. The answer is `202`. The job ID is the last part of the `Location` header.
+4. Poll `GET /redfish/v1/TaskService/Tasks/<job id>` about every 10 seconds. Fields: `TaskState`, `PercentComplete`, `Oem.Dell.Message`.
+5. `Completed` is done. A "scheduled" message with `OnReset` waits for a restart. `UserIntervention` at 100% needs a restart or a virtual power cycle.
+6. Restart with `POST /redfish/v1/Systems/System.Embedded.1/Actions/ComputerSystem.Reset`, `{"ResetType": "GracefulShutdown"}`. Dell's script forces the shutdown if the graceful one fails.
+7. Read the inventory again and compare the versions.
+
+Apply time: `OnReset` waits for the next restart. `Immediate` applies at once. An iDRAC or CPLD update drops the connection for a while, which is expected. Dell's script gives up after 30 minutes. One image is sent per call.
+
+Example:
+
+```bash
+curl -sk -u root:calvin -D - -X POST \
+  -F 'UpdateParameters={"Targets":[],"@Redfish.OperationApplyTime":"OnReset","Oem":{}};type=application/json' \
+  -F 'UpdateFile=@BIOS_XXXXX_WN64_1.2.3.EXE;type=application/octet-stream' \
+  https://IDRAC/redfish/v1/UpdateService/MultipartUpload
+```
+
 ## Legacy firmware
 
 Firmware without `DellLCService` (for example 3.21.26.22 on a 14G R640) fails with `action not supported`. The Redfish collection route does not work on it.
